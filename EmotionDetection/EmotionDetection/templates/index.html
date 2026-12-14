@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emotion Detector</title>
+</head>
+<body>
+    <h1>Emotion Detection Application</h1>
+
+    <p>Enter a sentence to analyze its emotion:</p>
+
+    <textarea id="textToAnalyze" rows="5" cols="60"></textarea>
+
+    <br><br>
+
+    <button onclick="runEmotionDetection()">
+        Analyze Emotion
+    </button>
+
+    <p id="response"></p>
+
+    <script>
+        async function runEmotionDetection() {
+            const text = document.getElementById("textToAnalyze").value;
+            const output = document.getElementById("response");
+
+            if (!text.trim()) {
+                output.textContent = "Invalid text! Please try again!";
+                return;
+            }
+
+            output.textContent = "Analyzing...";
+
+            try {
+                const url = "/emotionDetector?textToAnalyze=" +
+                    encodeURIComponent(text);
+
+                const result = await fetch(url);
+                output.textContent = await result.text();
+            } catch (error) {
+                output.textContent = "Unable to analyze text.";
+            }
+        }
+    </script>
+</body>
+</html>
